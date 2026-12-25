@@ -43,6 +43,10 @@ public class RolePermissionServiceImpl implements RolePermissionService {
         PermissionEntity permission = permissionRepository.findById(permissionId)
         .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Permission not found"));
 
+        if (rolePermissionRepository.existsByRoleIdAndPermissionId(roleId, permissionId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Role already has this permission");
+        }
+
         RolePermissionEntity rolePermissionEntity = new RolePermissionEntity();
         rolePermissionEntity.setRole(role);
         rolePermissionEntity.setPermission(permission);

@@ -16,5 +16,7 @@ public interface RolePermissionRepository extends JpaRepository<RolePermissionEn
     @Query("SELECT p.permission FROM RolePermissionEntity p WHERE p.role.id = :roleId")
     public List<PermissionEntity> getAllPermissionsByRoleId(@Param("roleId") int roleId);
 
+    public boolean existsByRoleIdAndPermissionId(int roleId, int permissionId);
+
 
 }
